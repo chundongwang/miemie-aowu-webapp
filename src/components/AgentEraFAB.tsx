@@ -6,7 +6,8 @@ import { useLocale } from "@/context/LocaleContext";
 // The essay is the self-contained static page at /public/agent-era/index.html,
 // shown full-screen in an iframe. It carries its own EN/中文 versions and picks
 // one from the browser language (or the reader's last choice) on load.
-// `embed=1` hides the page's own language pill; the switch in our header bar
+// Re-import a new version with: python3 scripts/import-agent-era.py <file>.
+// `embed=1` hides the EN/中文 buttons in the page's navigation dock; the switch in our header bar
 // drives the hidden buttons instead, so the page keeps all of its own logic.
 const PAGE_URL = "/agent-era/index.html?embed=1";
 
@@ -41,14 +42,14 @@ export default function AgentEraFAB() {
   // Read which language the page chose for itself (browser language or stored choice).
   const syncLang = useCallback(() => {
     const doc = frameRef.current?.contentDocument;
-    const pressed = doc?.querySelector<HTMLButtonElement>('.langbar button[aria-pressed="true"]');
+    const pressed = doc?.querySelector<HTMLButtonElement>('.dock-lang button[aria-pressed="true"]');
     const l = pressed?.getAttribute("data-l");
     if (l === "en" || l === "zh") setPageLang(l);
   }, []);
 
   const switchLang = (l: PageLang) => {
     const doc = frameRef.current?.contentDocument;
-    doc?.querySelector<HTMLButtonElement>(`.langbar button[data-l="${l}"]`)?.click();
+    doc?.querySelector<HTMLButtonElement>(`.dock-lang button[data-l="${l}"]`)?.click();
     setPageLang(l);
   };
 
